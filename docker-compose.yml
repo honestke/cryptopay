@@ -55,6 +55,8 @@ services:
   worker:
     build: .
     command: ["node", "dist/worker.js"]
+    # The image health check polls the API port; the worker serves no HTTP.
+    healthcheck: { disable: true }
     environment: *env
     depends_on:
       migrate: { condition: service_completed_successfully }
