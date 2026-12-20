@@ -21,6 +21,7 @@
     "start:worker": "node dist/worker.js"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@fastify/helmet": "^13.2.1",
     "@fastify/rate-limit": "^11.3.0",
     "@noble/curves": "^2.5.1",
@@ -37,7 +38,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
-    "@electric-sql/pglite": "^0.6.3",
     "@scure/bip39": "^2.5.0",
     "@types/node": "^24.19.5",
     "@types/pg": "^8.23.1",
