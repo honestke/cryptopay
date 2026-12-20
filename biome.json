@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": { "includes": ["**", "!dist", "!coverage", "!infra/**/.terraform", "!**/*.md"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 130 },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": { "noNonNullAssertion": "off" }
+    }
+  }
+}
