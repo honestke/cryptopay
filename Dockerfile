@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # One image, two processes: `node dist/main.js` (API) and `node dist/worker.js`.
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -8,7 +8,7 @@ COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
 RUN npm run build && npm prune --omit=dev
 
-FROM node:24-alpine
+FROM node:25-alpine
 ENV NODE_ENV=production
 WORKDIR /app
 RUN apk add --no-cache tini
